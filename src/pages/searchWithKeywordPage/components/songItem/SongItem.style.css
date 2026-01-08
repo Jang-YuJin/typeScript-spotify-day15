@@ -1,0 +1,106 @@
+.songItemContainer{
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    gap: 20px; /* 기본 간격 */
+}
+
+.songItemContainer:hover{
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.songItemImg{
+    width: 50px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.songItemInfoContainer {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* ⭐ 핵심 */
+    min-width: 0; /* 말줄임 처리 필수 */
+}
+
+.songItemName {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.songItemArtist {
+    font-size: 0.875rem;
+    color: #999;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.addSongBtn {
+    min-width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    font-size: large;
+}
+
+.songItemDuration {
+    width: 50px; /* ⭐ 고정 폭 */
+    text-align: right;
+    font-size: 0.875rem;
+    color: #999;
+    flex-shrink: 0;
+}
+
+.addSongBtnWrapper {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.songItemContainer:hover .addSongBtnWrapper {
+  opacity: 1;
+  visibility: visible;
+}
+
+.globalAlert {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+}
+
+.miniPlaylistMenu {
+  position: absolute;
+  background-color: #282828;
+  border-radius: 8px;
+  width: 220px;
+  max-height: 240px;      /* ⭐ 길면 */
+  overflow-y: auto;      /* ⭐ 내부 스크롤 */
+  z-index: 1000;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  padding: 6px 0;
+}
+
+/* 스크롤바 */
+.miniPlaylistMenu::-webkit-scrollbar {
+  width: 6px;
+}
+.miniPlaylistMenu::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+
+.playlistItem {
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  color: white;
+}
+
+.playlistItem:hover {
+  background-color: #3e3e3e;
+}
